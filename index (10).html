@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scootsy – Premium Electric Scooters | High-Performance E-Scooters</title>
+  <meta name="description" content="Discover Scootsy's premium electric scooters. Industry-leading range, power, and build quality. Shop the Storm X, Thunder Pro, Phantom Elite & more. Free UK delivery." />
+  <meta name="keywords" content="Scootsy, electric scooter, e-scooter, high performance scooter, dual motor scooter, long range scooter, buy electric scooter UK" />
+  <meta property="og:title" content="Scootsy – Premium Electric Scooters" />
+  <meta property="og:description" content="Premium electric scooters built for performance & style. Shop the full Scootsy range with free UK delivery." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://scootsy.com/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111214;
+      --dark2: #1a1c1f;
+      --dark3: #23252a;
+      --accent: #e8ff00;
+      --accent2: #ff4b00;
+      --white: #f5f5f0;
+      --muted: #888;
+      --border: rgba(255,255,255,0.08);
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body: 'Barlow', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: var(--font-body); overflow-x: hidden; }
+
+    /* ── ANNOUNCEMENT BAR ── */
+    .announce {
+      background: var(--accent);
+      color: var(--black);
+      text-align: center;
+      padding: 10px 20px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      position: relative;
+      z-index: 100;
+    }
+    .announce a { color: var(--black); text-decoration: underline; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 72px;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      opacity: 0.85;
+      transition: opacity 0.2s, color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 100%;
+      height: 2px;
+      background: var(--accent);
+      transition: right 0.3s ease;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--accent); }
+    .nav-links a:hover::after { right: 0; }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .btn-nav {
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      padding: 10px 24px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      text-decoration: none;
+    }
+    .btn-nav:hover { background: #d4e800; transform: translateY(-1px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); }
+
+    /* ── HERO SLIDER ── */
+    .hero-slider {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+      pointer-events: none;
+    }
+    .slide.active { opacity: 1; pointer-events: all; }
+    .slide-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      transition: transform 6s ease;
+    }
+    .slide.active .slide-bg { transform: scale(1); }
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.3) 60%, transparent 100%);
+    }
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 60px;
+      width: 100%;
+    }
+    .slide-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--black);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s 0.3s, transform 0.5s 0.3s;
+    }
+    .slide.active .slide-tag { opacity: 1; transform: translateY(0); }
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 9vw, 120px);
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s 0.45s, transform 0.6s 0.45s;
+    }
+    .slide.active .slide-title { opacity: 1; transform: translateY(0); }
+    .slide-title em { color: var(--accent); font-style: normal; display: block; }
+    .slide-desc {
+      font-size: 17px;
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 480px;
+      color: rgba(245,245,240,0.8);
+      margin-bottom: 36px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s 0.6s, transform 0.5s 0.6s;
+    }
+    .slide.active .slide-desc { opacity: 1; transform: translateY(0); }
+    .slide-stats {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 36px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s 0.75s, transform 0.5s 0.75s;
+    }
+    .slide.active .slide-stats { opacity: 1; transform: translateY(0); }
+    .stat-item { border-left: 2px solid var(--accent); padding-left: 14px; }
+    .stat-val { font-family: var(--font-display); font-size: 30px; font-weight: 800; color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .slide-cta {
+      display: flex;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s 0.9s, transform 0.5s 0.9s;
+    }
+    .slide.active .slide-cta { opacity: 1; transform: translateY(0); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      padding: 16px 36px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { background: #d4e800; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,255,0,0.3); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.4);
+      padding: 14px 34px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--white); color: var(--white); }
+
+    /* Slider controls */
+    .slider-nav {
+      position: absolute;
+      bottom: 44px;
+      left: 60px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .slider-dots { display: flex; gap: 10px; }
+    .dot {
+      width: 28px; height: 3px;
+      background: rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: background 0.3s, width 0.3s;
+    }
+    .dot.active { background: var(--accent); width: 48px; }
+    .slider-arrows {
+      position: absolute;
+      bottom: 36px;
+      right: 60px;
+      z-index: 10;
+      display: flex;
+      gap: 12px;
+    }
+    .arrow-btn {
+      width: 52px; height: 52px;
+      border: 2px solid rgba(255,255,255,0.3);
+      background: transparent;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .arrow-btn:hover { border-color: var(--accent); background: var(--accent); color: var(--black); }
+    .slide-counter {
+      position: absolute;
+      bottom: 52px;
+      right: 180px;
+      z-index: 10;
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    .slide-counter span { color: var(--white); font-size: 20px; font-weight: 700; }
+
+    /* ── BRAND STRIP ── */
+    .brand-strip {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .brand-item {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-item svg { width: 20px; height: 20px; fill: var(--accent); }
+
+    /* ── SECTION HEADER ── */
+    .section { padding: 100px 60px; max-width: 1400px; margin: 0 auto; }
+    .section-header { margin-bottom: 60px; }
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5vw, 72px);
+      font-weight: 600;
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 500px;
+      margin-top: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── FEATURED SCOOTERS GRID ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--dark2);
+      cursor: pointer;
+      group: true;
+    }
+    .product-card:first-child { grid-column: span 2; }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s ease;
+    }
+    .product-card:first-child .product-img { aspect-ratio: 16/9; }
+    .product-card:hover .product-img { transform: scale(1.05); }
+    .product-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 28px 24px;
+      background: linear-gradient(0deg, rgba(10,10,10,0.95) 0%, transparent 100%);
+    }
+    .product-badge {
+      display: inline-block;
+      background: var(--accent2);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      margin-bottom: 8px;
+    }
+    .product-name {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.5vw, 36px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    .product-specs {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 14px;
+    }
+    .product-spec {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .product-spec strong { color: var(--accent); font-family: var(--font-display); font-size: 14px; }
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .product-price .old { font-size: 15px; color: var(--muted); text-decoration: line-through; font-weight: 400; }
+    .product-cta {
+      position: absolute;
+      top: 20px; right: 20px;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .product-card:hover .product-cta { opacity: 1; transform: translateY(0); }
+    .btn-shop {
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      padding: 10px 20px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* ── WHY SCOOTSY ── */
+    .features-section {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .features-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .features-left { }
+    .features-list { list-style: none; margin-top: 48px; display: flex; flex-direction: column; gap: 28px; }
+    .feature-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .feature-item:last-child { border-bottom: none; }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(232,255,0,0.1);
+      border: 1px solid rgba(232,255,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .feature-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .feature-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .features-right {
+      position: relative;
+    }
+    .big-stat-card {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      padding: 48px;
+    }
+    .big-stat-card h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+    .big-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .big-num { }
+    .big-num-val {
+      font-family: var(--font-display);
+      font-size: 64px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .big-num-unit { font-size: 22px; }
+    .big-num-label { font-size: 13px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+    .trust-bar {
+      margin-top: 24px;
+      background: rgba(232,255,0,0.07);
+      border: 1px solid rgba(232,255,0,0.15);
+      padding: 20px 28px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .trust-icon { font-size: 28px; }
+    .trust-text { font-size: 14px; color: var(--white); line-height: 1.5; }
+    .trust-text strong { color: var(--accent); }
+
+    /* ── MODELS ROW ── */
+    .models-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .model-card {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--white);
+      display: block;
+    }
+    .model-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    /* ── IN-CARD SLIDER ── */
+    .card-slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--dark3);
+      overflow: hidden;
+    }
+    .card-slides {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .card-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+    }
+    .card-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.2s, background 0.2s;
+    }
+    .card-slider:hover .card-arrow { opacity: 1; }
+    .card-arrow:hover { background: var(--accent); border-color: var(--accent); color: var(--black); }
+    .card-arrow.prev { left: 8px; }
+    .card-arrow.next { right: 8px; }
+    .card-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      z-index: 5;
+    }
+    .card-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: background 0.25s, transform 0.25s;
+    }
+    .card-dot.active { background: var(--accent); transform: scale(1.3); }
+    .model-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: var(--dark3);
+      padding: 20px;
+      transition: transform 0.4s;
+    }
+    .model-card:hover .model-img { transform: scale(1.04); }
+    .model-body { padding: 20px; }
+    .model-name { font-family: var(--font-display); font-size: 20px; font-weight: 800; text-transform: uppercase; }
+    .model-tagline { font-size: 12px; color: var(--muted); margin: 4px 0 12px; }
+    .model-attrs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .attr-pill {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .attr-pill.hot { background: rgba(255,75,0,0.12); border-color: rgba(255,75,0,0.3); color: var(--accent2); }
+    .model-price { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--accent); }
+    .model-card { position: relative; }
+    .model-shop-btn {
+      display: block;
+      width: calc(100% - 40px);
+      margin: 0 20px 20px;
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      padding: 11px 16px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .model-shop-btn:hover { background: #d4e800; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(232,255,0,0.3); }
+
+    /* ── PRODUCT IMAGE SLIDER MODAL ── */
+    .img-modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9998;
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .img-modal-overlay.open { display: flex; }
+    .img-modal-box {
+      background: #13151a;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      width: 100%; max-width: 800px;
+      animation: modalIn 0.28s cubic-bezier(0.22,1,0.36,1);
+      overflow: hidden;
+    }
+    .img-modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .img-modal-name { font-family: var(--font-display); font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--white); }
+    .img-modal-tagline { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .img-modal-close {
+      background: rgba(255,255,255,0.07); border: none; color: var(--muted);
+      width: 32px; height: 32px; font-size: 16px; cursor: pointer; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; transition: background 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+    .img-modal-close:hover { background: rgba(255,255,255,0.14); color: var(--white); }
+    .img-stage {
+      position: relative; width: 100%; aspect-ratio: 16/9;
+      background: var(--dark3); overflow: hidden;
+    }
+    .img-slide {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .img-slide.active { opacity: 1; }
+    .img-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .img-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white); font-size: 18px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, border-color 0.2s; z-index: 2;
+    }
+    .img-arrow:hover { background: var(--accent); border-color: var(--accent); color: var(--black); }
+    .img-arrow.prev { left: 14px; }
+    .img-arrow.next { right: 14px; }
+    .img-counter {
+      position: absolute; bottom: 12px; right: 14px;
+      background: rgba(0,0,0,0.6); border-radius: 20px;
+      padding: 4px 10px; font-size: 12px; color: rgba(255,255,255,0.7);
+      font-family: var(--font-display); letter-spacing: 0.06em; z-index: 2;
+    }
+    .img-thumbs {
+      display: flex; gap: 8px; padding: 12px 16px;
+      overflow-x: auto; background: #0e1013;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .img-thumbs::-webkit-scrollbar { height: 3px; }
+    .img-thumbs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+    .img-thumb {
+      flex-shrink: 0; width: 72px; height: 52px; border-radius: 6px;
+      object-fit: cover; cursor: pointer; border: 2px solid transparent;
+      transition: border-color 0.2s, opacity 0.2s; opacity: 0.55;
+    }
+    .img-thumb.active { border-color: var(--accent); opacity: 1; }
+    .img-thumb:hover { opacity: 0.85; }
+    .img-modal-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.07); gap: 12px;
+    }
+    .img-modal-price { font-family: var(--font-display); font-size: 24px; font-weight: 900; color: var(--accent); }
+    .img-modal-price small { font-size: 13px; color: var(--muted); font-family: var(--font-body); font-weight: 400; margin-left: 6px; }
+    .img-modal-order-btn {
+      background: var(--accent); color: var(--black); border: none;
+      border-radius: 8px; padding: 11px 28px;
+      font-family: var(--font-display); font-weight: 900; font-size: 15px;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+      transition: background 0.2s, transform 0.15s; white-space: nowrap;
+    }
+    .img-modal-order-btn:hover { background: #d4e800; transform: translateY(-1px); }
+    @media (max-width: 600px) {
+      .img-modal-box { border-radius: 10px; }
+      .img-stage { aspect-ratio: 4/3; }
+      .img-modal-footer { flex-direction: column; align-items: stretch; }
+      .img-modal-order-btn { text-align: center; }
+    }
+
+    /* ── ORDER MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #16181c;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      width: 100%; max-width: 520px;
+      max-height: 94vh; overflow-y: auto;
+      animation: modalIn 0.28s cubic-bezier(0.22,1,0.36,1);
+    }
+    @keyframes modalIn { from { opacity:0; transform:translateY(20px) scale(0.98); } to { opacity:1; transform:none; } }
+
+    /* Modal header */
+    .modal-head {
+      padding: 20px 24px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .modal-head-left { display: flex; align-items: center; gap: 12px; }
+    .modal-head-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--accent); display: flex; align-items: center;
+      justify-content: center; font-size: 20px; flex-shrink: 0;
+    }
+    .modal-head-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: 0.02em; color: var(--white); }
+    .modal-head-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .modal-close-btn {
+      background: rgba(255,255,255,0.07); border: none; color: var(--muted);
+      width: 32px; height: 32px; font-size: 16px; cursor: pointer; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; transition: background 0.2s, color 0.2s;
+    }
+    .modal-close-btn:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+
+    /* Product summary pill */
+    .order-summary-bar {
+      margin: 20px 24px 0;
+      background: rgba(232,255,0,0.06);
+      border: 1px solid rgba(232,255,0,0.15);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .osb-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+    .osb-name { font-family: var(--font-display); font-size: 17px; font-weight: 800; letter-spacing: 0.02em; color: var(--white); }
+    .osb-price { font-family: var(--font-display); font-size: 22px; font-weight: 900; color: var(--accent); white-space: nowrap; }
+
+    /* Form body */
+    .modal-body { padding: 20px 24px 28px; }
+
+    /* Section label */
+    .fsec-title {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+      margin: 20px 0 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .fsec-title::after { content:''; flex:1; height:1px; background: rgba(255,255,255,0.07); }
+
+    /* Grid helpers */
+    .fg { display: grid; gap: 12px; margin-bottom: 0; }
+    .fg.c2 { grid-template-columns: 1fr 1fr; }
+    .fg.c1 { grid-template-columns: 1fr; }
+    .fgroup { display: flex; flex-direction: column; gap: 6px; }
+    .fgroup label { font-size: 12px; font-weight: 500; color: var(--muted); }
+
+    /* Inputs */
+    .fgroup input, .fgroup select, .fgroup textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: var(--white);
+      padding: 11px 14px;
+      font-family: var(--font-body); font-size: 14px;
+      outline: none; transition: border-color 0.2s, background 0.2s; width: 100%;
+      -webkit-appearance: none; appearance: none;
+    }
+    .fgroup input:focus, .fgroup select:focus, .fgroup textarea:focus {
+      border-color: rgba(232,255,0,0.5);
+      background: rgba(232,255,0,0.04);
+    }
+    .fgroup input::placeholder, .fgroup textarea::placeholder { color: rgba(136,136,136,0.5); }
+    .fgroup select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+    .fgroup select option { background: #1a1c1f; color: var(--white); }
+    .fgroup textarea { resize: none; min-height: 76px; }
+    .fgroup input.err, .fgroup select.err { border-color: #ff4b00 !important; background: rgba(255,75,0,0.05) !important; }
+
+/* COD badge */
+    .cod-badge {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 10px;
+      padding: 14px 16px; margin-top: 20px;
+    }
+    .cod-icon-wrap {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(232,255,0,0.12); display: flex;
+      align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+    }
+    .cod-title { font-weight: 600; font-size: 14px; color: var(--white); }
+    .cod-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Trust pills */
+    .trust-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .trust-pill {
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px; padding: 5px 12px;
+      font-size: 11px; color: var(--muted);
+    }
+    .trust-pill span { color: var(--accent); font-size: 13px; }
+
+    /* Total row */
+    .total-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 20px; padding: 16px;
+      background: rgba(232,255,0,0.06);
+      border: 1px solid rgba(232,255,0,0.15);
+      border-radius: 10px;
+    }
+    .total-bar-label { font-size: 13px; color: var(--muted); }
+    .total-bar-label small { display: block; font-size: 11px; margin-top: 2px; color: rgba(136,136,136,0.6); }
+    .total-bar-val { font-family: var(--font-display); font-size: 28px; font-weight: 900; color: var(--accent); }
+
+    /* CTA button */
+    .btn-place-order {
+      width: 100%; background: var(--accent); color: var(--black); border: none;
+      border-radius: 10px; margin-top: 16px;
+      padding: 16px; font-family: var(--font-display); font-weight: 900; font-size: 17px;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-place-order:hover { background: #d4e800; transform: translateY(-1px); }
+    .btn-place-order:active { transform: scale(0.99); }
+
+    /* Success screen */
+    .success-screen { display: none; padding: 48px 24px 40px; text-align: center; }
+    .success-screen.show { display: block; }
+    .modal-body.hidden { display: none; }
+    .success-icon { font-size: 52px; margin-bottom: 12px; }
+    .success-check {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(232,255,0,0.12); border: 2px solid rgba(232,255,0,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; margin: 0 auto 20px;
+    }
+    .success-title { font-family: var(--font-display); font-size: 30px; font-weight: 900; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .success-msg { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 320px; margin: 0 auto 28px; }
+    .success-details {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 14px 16px; margin-bottom: 24px; text-align: left;
+    }
+    .success-details p { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .success-details p:last-child { margin-bottom: 0; }
+    .success-details strong { color: var(--white); }
+
+    @media (max-width: 600px) {
+      .modal-box { border-radius: 12px; }
+      .fg.c2 { grid-template-columns: 1fr; }
+      .modal-body { padding: 16px 16px 24px; }
+      .modal-head { padding: 16px; }
+      .order-summary-bar { margin: 16px 16px 0; }
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--dark2); border-top: 1px solid var(--border); }
+    .testimonials-inner { max-width: 1400px; margin: 0 auto; padding: 100px 60px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .review-card {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      padding: 32px;
+    }
+    .review-stars { color: var(--accent); font-size: 18px; margin-bottom: 16px; letter-spacing: 2px; }
+    .review-text { font-size: 15px; line-height: 1.7; color: rgba(245,245,240,0.8); margin-bottom: 20px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+    .author-name { font-weight: 600; font-size: 15px; }
+    .author-meta { font-size: 12px; color: var(--muted); }
+
+    /* ── FAQ ── */
+    .faq-section { max-width: 900px; margin: 0 auto; padding: 100px 60px; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 17px;
+      font-weight: 600;
+      text-align: left;
+      padding: 24px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-q span { font-size: 22px; color: var(--accent); transition: transform 0.3s; }
+    .faq-item.open .faq-q span { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 24px; }
+
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      background: var(--accent);
+      padding: 80px 60px;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--black);
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+    .cta-banner p { font-size: 18px; color: rgba(10,10,10,0.65); max-width: 560px; margin: 0 auto 36px; }
+    .btn-dark {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 18px 48px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+    .btn-dark:hover { transform: translateY(-3px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 80px 60px 40px;
+    }
+    .footer-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+    .footer-brand .logo { display: inline-block; margin-bottom: 16px; font-size: 26px; }
+    .footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 280px; margin-bottom: 24px; }
+    .social-links { display: flex; gap: 12px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 16px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom p { font-size: 13px; color: var(--muted); }
+    .payment-icons { display: flex; gap: 8px; }
+    .payment-icon {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .product-card:first-child { grid-column: span 2; }
+      .models-row { grid-template-columns: repeat(2, 1fr); }
+      .features-inner { grid-template-columns: 1fr; gap: 60px; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 70px 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .slide-content { padding: 0 24px; }
+      .slider-nav { left: 24px; bottom: 24px; }
+      .slider-arrows { right: 24px; bottom: 24px; }
+      .slide-counter { display: none; }
+      .brand-strip { padding: 16px 24px; }
+      .products-grid { grid-template-columns: 1fr; gap: 2px; }
+      .product-card:first-child { grid-column: span 1; }
+      .models-row { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .features-inner { padding: 70px 24px; }
+      .testimonials-inner { padding: 70px 24px; }
+      .faq-section { padding: 70px 24px; }
+      .cta-banner { padding: 60px 24px; }
+      footer { padding: 60px 24px 32px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .slide-stats { gap: 20px; }
+      .big-numbers { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up { opacity: 0; animation: fadeUp 0.7s ease forwards; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announce">
+  ⚡ FREE UK DELIVERY ON ALL ORDERS
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="logo">SCOOT<span>SY</span></a>
+    <ul class="nav-links">
+      <li><a href="#models">Scooters</a></li>
+      <li><a href="#features">Why Scootsy</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#models" class="btn-nav">Shop Now</a>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SLIDER -->
+<section class="hero-slider" aria-label="Featured Electric Scooters">
+
+  <!-- Slide 1 -->
+  <div class="slide active" role="group" aria-label="Slide 1">
+    <div class="slide-bg" style="background-image: url('./P2.jpg');"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag">New 2026 Model</div>
+      <h1 class="slide-title">D 8<em>PRO</em></h1>
+      <p class="slide-desc">Our flagship dual-motor beast delivers unmatched performance. Built for riders who demand more from every ride.</p>
+      <div class="slide-stats">
+        <div class="stat-item"><div class="stat-val">120<span style="font-size:18px">km</span></div><div class="stat-label">Range</div></div>
+        <div class="stat-item"><div class="stat-val">80<span style="font-size:18px">km/h</span></div><div class="stat-label">Top Speed</div></div>
+        <div class="stat-item"><div class="stat-val">8400<span style="font-size:18px">W</span></div><div class="stat-label">Peak Power</div></div>
+      </div>
+      <div class="slide-cta">
+        <a href="#models" class="btn-primary">Shop Now</a>
+        <a href="#features" class="btn-outline">Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide" role="group" aria-label="Slide 2">
+    <div class="slide-bg" style="background-image: url('./A1.png');"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag">Best Seller</div>
+      <h1 class="slide-title">THUNDER<em>ELITE</em></h1>
+      <p class="slide-desc">Perfect balance of power and portability. The go-to scooter for urban commuters who refuse to compromise.</p>
+      <div class="slide-stats">
+        <div class="stat-item"><div class="stat-val">85<span style="font-size:18px">km</span></div><div class="stat-label">Range</div></div>
+        <div class="stat-item"><div class="stat-val">65<span style="font-size:18px">km/h</span></div><div class="stat-label">Top Speed</div></div>
+        <div class="stat-item"><div class="stat-val">5400<span style="font-size:18px">W</span></div><div class="stat-label">Peak Power</div></div>
+      </div>
+      <div class="slide-cta">
+        <a href="#models" class="btn-primary">View Model</a>
+        <a href="#reviews" class="btn-outline">Read Reviews</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide" role="group" aria-label="Slide 3">
+    <div class="slide-bg" style="background-image: url('./A1.png');"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag">Urban Series</div>
+      <h1 class="slide-title">PHANTOM<em>CITY</em></h1>
+      <p class="slide-desc">Sleek, lightweight, and utterly dependable. The Phantom City was designed for the modern commuter in mind.</p>
+      <div class="slide-stats">
+        <div class="stat-item"><div class="stat-val">55<span style="font-size:18px">km</span></div><div class="stat-label">Range</div></div>
+        <div class="stat-item"><div class="stat-val">45<span style="font-size:18px">km/h</span></div><div class="stat-label">Top Speed</div></div>
+        <div class="stat-item"><div class="stat-val">17<span style="font-size:18px">kg</span></div><div class="stat-label">Weight</div></div>
+      </div>
+      <div class="slide-cta">
+        <a href="#models" class="btn-primary">Explore</a>
+        <a href="#models" class="btn-outline">Compare All</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide" role="group" aria-label="Slide 4">
+    <div class="slide-bg" style="background-image: url('./A1.png);"></div>
+    <div class="slide-overlay"></div>
+    <div class="slide-content">
+      <div class="slide-tag">Limited Edition</div>
+      <h1 class="slide-title">RAPTOR<em>X LIMITED</em></h1>
+      <p class="slide-desc">Only 200 units worldwide. The Raptor X Limited pushes every boundary of what an electric scooter can be.</p>
+      <div class="slide-stats">
+        <div class="stat-item"><div class="stat-val">150<span style="font-size:18px">km</span></div><div class="stat-label">Range</div></div>
+        <div class="stat-item"><div class="stat-val">100<span style="font-size:18px">km/h</span></div><div class="stat-label">Top Speed</div></div>
+        <div class="stat-item"><div class="stat-val">12000<span style="font-size:18px">W</span></div><div class="stat-label">Peak Power</div></div>
+      </div>
+      <div class="slide-cta">
+        <a href="#models" class="btn-primary">Reserve Now</a>
+        <a href="#features" class="btn-outline">Specs</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="slider-nav">
+    <div class="slider-dots">
+      <div class="dot active" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+      <div class="dot" onclick="goToSlide(3)"></div>
+    </div>
+  </div>
+  <div class="slide-counter"><span id="curSlide">01</span> / 04</div>
+  <div class="slider-arrows">
+    <button class="arrow-btn" onclick="prevSlide()" aria-label="Previous slide">&#8592;</button>
+    <button class="arrow-btn" onclick="nextSlide()" aria-label="Next slide">&#8594;</button>
+  </div>
+</section>
+
+<!-- BRAND STRIP -->
+<div class="brand-strip">
+  <div class="brand-item"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> 5-Year Warranty</div>
+  <div class="brand-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Free UK Delivery</div>
+  <div class="brand-item"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> UK Road Legal</div>
+  <div class="brand-item"><svg viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg> 30-Day Returns</div>
+  <div class="brand-item"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg> Finance Available</div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+
+
+<!-- ALL MODELS -->
+<section id="models" style="background: var(--dark2); border-top: 1px solid var(--border);">
+  <div class="section">
+    <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;">
+      <div>
+        <div class="section-label">Full Range</div>
+        <h2 class="section-title">ALL SCOOTERS</h2>
+      </div>
+    </div>
+    <div class="models-row">
+
+      <!-- d8 Pro -->
+      <div class="model-card" aria-label="d8 Pro Electric Scooter">
+        <div class="card-slider" data-slider="d8Pro">
+          <div class="card-slides">
+            <div class="card-slide"><img src="#" alt="d8 Pro 1" loading="lazy"></div>
+            <div class="card-slide"><img src="#" alt="d8 Pro 2" loading="lazy"></div>
+            <div class="card-slide"><img src="#" alt="d8 Pro 3" loading="lazy"></div>
+            <div class="card-slide"><img src="#" alt="d8 Pro 4" loading="lazy"></div>
+          </div>
+          <button class="card-arrow prev" onclick="cardSlide(this,-1)">&#8249;</button>
+          <button class="card-arrow next" onclick="cardSlide(this,1)">&#8250;</button>
+          <div class="card-dots">
+            <div class="card-dot active" onclick="cardGoTo(this,0)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,1)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,2)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,3)"></div>
+          </div>
+        </div>
+        <div class="model-body">
+          <div class="model-name">d8 Pro</div>
+          <div class="model-tagline">Dual motor · 8400W peak</div>
+          <div class="model-attrs">
+            <span class="attr-pill hot">Best Seller</span>
+            <span class="attr-pill">120km range</span>
+            <span class="attr-pill">40km/h</span>
+          </div>
+          <div class="model-price">Only £350</div>
+        </div>
+        <button class="model-shop-btn" onclick="openOrder('d8 Pro','£350')">⚡ Shop Now</button>
+      </div>
+
+      <!-- Thunder Elite -->
+      <div class="model-card" aria-label="Thunder Elite Electric Scooter">
+        <div class="card-slider" data-slider="thunderElite">
+          <div class="card-slides">
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=500&q=85" alt="Thunder Elite 1" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=85" alt="Thunder Elite 2" loading="lazy"></div>
+            <div class="card-slide"><img # alt="Thunder Elite 3" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=500&q=85" alt="Thunder Elite 4" loading="lazy"></div>
+          </div>
+          <button class="card-arrow prev" onclick="cardSlide(this,-1)">&#8249;</button>
+          <button class="card-arrow next" onclick="cardSlide(this,1)">&#8250;</button>
+          <div class="card-dots">
+            <div class="card-dot active" onclick="cardGoTo(this,0)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,1)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,2)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,3)"></div>
+          </div>
+        </div>
+        <div class="model-body">
+          <div class="model-name">Thunder Elite</div>
+          <div class="model-tagline">Single motor · 5400W peak</div>
+          <div class="model-attrs">
+            <span class="attr-pill hot">New</span>
+            <span class="attr-pill">85km range</span>
+            <span class="attr-pill">65km/h</span>
+          </div>
+          <div class="model-price">From £2,099</div>
+        </div>
+        <button class="model-shop-btn" onclick="openOrder('Thunder Elite','£2,099')">⚡ Shop Now</button>
+      </div>
+
+      <!-- Phantom City -->
+      <div class="model-card" aria-label="Phantom City Electric Scooter">
+        <div class="card-slider" data-slider="phantomCity">
+          <div class="card-slides">
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=500&q=85" alt="Phantom City 1" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=500&q=85" alt="Phantom City 2" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=85" alt="Phantom City 3" loading="lazy"></div>
+            <div class="card-slide"><img # alt="Phantom City 4" loading="lazy"></div>
+          </div>
+          <button class="card-arrow prev" onclick="cardSlide(this,-1)">&#8249;</button>
+          <button class="card-arrow next" onclick="cardSlide(this,1)">&#8250;</button>
+          <div class="card-dots">
+            <div class="card-dot active" onclick="cardGoTo(this,0)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,1)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,2)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,3)"></div>
+          </div>
+        </div>
+        <div class="model-body">
+          <div class="model-name">Phantom City</div>
+          <div class="model-tagline">Urban commuter · 17kg</div>
+          <div class="model-attrs">
+            <span class="attr-pill">55km range</span>
+            <span class="attr-pill">45km/h</span>
+            <span class="attr-pill">Foldable</span>
+          </div>
+          <div class="model-price">From £1,299</div>
+        </div>
+        <button class="model-shop-btn" onclick="openOrder('Phantom City','£1,299')">⚡ Shop Now</button>
+      </div>
+
+      <!-- Raptor X -->
+      <div class="model-card" aria-label="Raptor X Limited Electric Scooter">
+        <div class="card-slider" data-slider="raptorX">
+          <div class="card-slides">
+            <div class="card-slide"><img # alt="Raptor X 1" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=500&q=85" alt="Raptor X 2" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=500&q=85" alt="Raptor X 3" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=85" alt="Raptor X 4" loading="lazy"></div>
+          </div>
+          <button class="card-arrow prev" onclick="cardSlide(this,-1)">&#8249;</button>
+          <button class="card-arrow next" onclick="cardSlide(this,1)">&#8250;</button>
+          <div class="card-dots">
+            <div class="card-dot active" onclick="cardGoTo(this,0)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,1)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,2)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,3)"></div>
+          </div>
+        </div>
+        <div class="model-body">
+          <div class="model-name">Raptor X Ltd</div>
+          <div class="model-tagline">Dual motor · 12000W peak</div>
+          <div class="model-attrs">
+            <span class="attr-pill hot">Limited</span>
+            <span class="attr-pill">150km range</span>
+            <span class="attr-pill">100km/h</span>
+          </div>
+          <div class="model-price">From £5,999</div>
+        </div>
+        <button class="model-shop-btn" onclick="openOrder('Raptor X Ltd','£5,999')">⚡ Shop Now</button>
+      </div>
+
+      <!-- Eagle Sport -->
+      <div class="model-card" aria-label="Eagle Sport Electric Scooter">
+        <div class="card-slider" data-slider="eagleSport">
+          <div class="card-slides">
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=85" alt="Eagle Sport 1" loading="lazy"></div>
+            <div class="card-slide"><img src="#" alt="Eagle Sport 2" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=500&q=85" alt="Eagle Sport 3" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=500&q=85" alt="Eagle Sport 4" loading="lazy"></div>
+          </div>
+          <button class="card-arrow prev" onclick="cardSlide(this,-1)">&#8249;</button>
+          <button class="card-arrow next" onclick="cardSlide(this,1)">&#8250;</button>
+          <div class="card-dots">
+            <div class="card-dot active" onclick="cardGoTo(this,0)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,1)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,2)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,3)"></div>
+          </div>
+        </div>
+        <div class="model-body">
+          <div class="model-name">Eagle Sport</div>
+          <div class="model-tagline">Mid-range · Sport geometry</div>
+          <div class="model-attrs">
+            <span class="attr-pill">70km range</span>
+            <span class="attr-pill">55km/h</span>
+            <span class="attr-pill">ABS</span>
+          </div>
+          <div class="model-price">From £1,799</div>
+        </div>
+        <button class="model-shop-btn" onclick="openOrder('Eagle Sport','£1,799')">⚡ Shop Now</button>
+      </div>
+
+      <!-- Dolphin Lite -->
+      <div class="model-card" aria-label="Dolphin Lite Electric Scooter">
+        <div class="card-slider" data-slider="dolphinLite">
+          <div class="card-slides">
+            <div class="card-slide"><img src="#" alt="Dolphin Lite 1" loading="lazy"></div>
+            <div class="card-slide"><img src="#" alt="Dolphin Lite 2" loading="lazy"></div>
+            <div class="card-slide"><img src="#" alt="Dolphin Lite 3" loading="lazy"></div>
+            <div class="card-slide"><img src="#" alt="Dolphin Lite 4" loading="lazy"></div>
+          </div>
+          <button class="card-arrow prev" onclick="cardSlide(this,-1)">&#8249;</button>
+          <button class="card-arrow next" onclick="cardSlide(this,1)">&#8250;</button>
+          <div class="card-dots">
+            <div class="card-dot active" onclick="cardGoTo(this,0)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,1)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,2)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,3)"></div>
+          </div>
+        </div>
+        <div class="model-body">
+          <div class="model-name">Dolphin Lite</div>
+          <div class="model-tagline">Entry level · Fun for all</div>
+          <div class="model-attrs">
+            <span class="attr-pill">40km range</span>
+            <span class="attr-pill">35km/h</span>
+            <span class="attr-pill">Lightweight</span>
+          </div>
+          <div class="model-price">From £799</div>
+        </div>
+        <button class="model-shop-btn" onclick="openOrder('Dolphin Lite','£799')">⚡ Shop Now</button>
+      </div>
+
+      <!-- Viper S2 -->
+      <div class="model-card" aria-label="Viper S2 Electric Scooter">
+        <div class="card-slider" data-slider="viperS2">
+          <div class="card-slides">
+            <div class="card-slide"><img src="#" alt="Viper S2 1" loading="lazy"></div>
+            <div class="card-slide"><img src="#" alt="Viper S2 2" loading="lazy"></div>
+            <div class="card-slide"><img src="#" alt="Viper S2 3" loading="lazy"></div>
+            <div class="card-slide"><img src="#" alt="Viper S2 4" loading="lazy"></div>
+          </div>
+          <button class="card-arrow prev" onclick="cardSlide(this,-1)">&#8249;</button>
+          <button class="card-arrow next" onclick="cardSlide(this,1)">&#8250;</button>
+          <div class="card-dots">
+            <div class="card-dot active" onclick="cardGoTo(this,0)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,1)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,2)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,3)"></div>
+          </div>
+        </div>
+        <div class="model-body">
+          <div class="model-name">Viper S2</div>
+          <div class="model-tagline">Off-road · All terrain</div>
+          <div class="model-attrs">
+            <span class="attr-pill hot">Off-Road</span>
+            <span class="attr-pill">65km range</span>
+            <span class="attr-pill">IP67</span>
+          </div>
+          <div class="model-price">From £2,399</div>
+        </div>
+        <button class="model-shop-btn" onclick="openOrder('Viper S2','£2,399')">⚡ Shop Now</button>
+      </div>
+
+      <!-- Mini Go -->
+      <div class="model-card" aria-label="Mini Go Electric Scooter">
+        <div class="card-slider" data-slider="miniGo">
+          <div class="card-slides">
+            <div class="card-slide"><img src="#" alt="Mini Go 1" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=500&q=85" alt="Mini Go 2" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=85" alt="Mini Go 3" loading="lazy"></div>
+            <div class="card-slide"><img src="https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=500&q=85" alt="Mini Go 4" loading="lazy"></div>
+          </div>
+          <button class="card-arrow prev" onclick="cardSlide(this,-1)">&#8249;</button>
+          <button class="card-arrow next" onclick="cardSlide(this,1)">&#8250;</button>
+          <div class="card-dots">
+            <div class="card-dot active" onclick="cardGoTo(this,0)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,1)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,2)"></div>
+            <div class="card-dot" onclick="cardGoTo(this,3)"></div>
+          </div>
+        </div>
+        <div class="model-body">
+          <div class="model-name">Mini Go</div>
+          <div class="model-tagline">Compact · Easy storage</div>
+          <div class="model-attrs">
+            <span class="attr-pill">30km range</span>
+            <span class="attr-pill">25km/h</span>
+            <span class="attr-pill">13kg</span>
+          </div>
+          <div class="model-price">From £549</div>
+        </div>
+        <button class="model-shop-btn" onclick="openOrder('Mini Go','£549')">⚡ Shop Now</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="features-section">
+  <div class="features-inner">
+    <div class="features-left">
+      <div class="section-label">Why Scootsy</div>
+      <h2 class="section-title">BUILT FOR<br>REAL RIDERS</h2>
+      <p class="section-sub">We don't make compromises. Every Scootsy scooter is engineered to exceed expectations on every ride.</p>
+      <ul class="features-list">
+        <li class="feature-item">
+          <div class="feature-icon">⚡</div>
+          <div>
+            <div class="feature-title">Industry-Leading Battery Tech</div>
+            <div class="feature-desc">Samsung & LG cells with advanced BMS for maximum range, longevity, and safety in all conditions.</div>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feature-icon">🛡️</div>
+          <div>
+            <div class="feature-title">5-Year Warranty, No Quibble</div>
+            <div class="feature-desc">Every scooter ships with our market-leading warranty. If something fails, we fix it — simple as that.</div>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feature-icon">🏎️</div>
+          <div>
+            <div class="feature-title">Professional-Grade Braking</div>
+            <div class="feature-desc">Hydraulic disc brakes and regenerative electronic braking work together for confident stopping power.</div>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feature-icon">📱</div>
+          <div>
+            <div class="feature-title">Smart App Integration</div>
+            <div class="feature-desc">Monitor battery, speed, riding modes, and diagnostics from our free iOS & Android companion app.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="features-right">
+      <div class="big-stat-card">
+        <h3>Scootsy by the numbers</h3>
+        <div class="big-numbers">
+          <div class="big-num">
+            <div class="big-num-val">12<span class="big-num-unit">K+</span></div>
+            <div class="big-num-label">Happy Riders</div>
+          </div>
+          <div class="big-num">
+            <div class="big-num-val">4.9<span class="big-num-unit">★</span></div>
+            <div class="big-num-label">Avg. Rating</div>
+          </div>
+          <div class="big-num">
+            <div class="big-num-val">150<span class="big-num-unit">km</span></div>
+            <div class="big-num-label">Max Range</div>
+          </div>
+          <div class="big-num">
+            <div class="big-num-val">5<span class="big-num-unit">yr</span></div>
+            <div class="big-num-label">Warranty</div>
+          </div>
+        </div>
+        <div class="trust-bar">
+          <div class="trust-icon">✅</div>
+          <div class="trust-text"><strong>UK Road Legal Certified.</strong> All Scootsy scooters meet or exceed UK & EU safety standards. Includes CE marking, UL2272, and IP waterproof ratings.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews" class="testimonials">
+  <div class="testimonials-inner">
+    <div class="section-label">Real Reviews</div>
+    <h2 class="section-title">RIDERS LOVE<br>SCOOTSY</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The Storm Pro X is simply in a class of its own. 100km on a single charge in real conditions, not lab tests. Build quality is exceptional — feels like a premium product through and through."</p>
+        <div class="review-author">
+          <div class="avatar">JT</div>
+          <div>
+            <div class="author-name">James T.</div>
+            <div class="author-meta">Storm Pro X · Verified Purchase</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Switched from a budget scooter and the difference is night and day. The Phantom City is perfect for my 12km commute. Smooth, silent, and absolutely reliable in all weather."</p>
+        <div class="review-author">
+          <div class="avatar">SR</div>
+          <div>
+            <div class="author-name">Sarah R.</div>
+            <div class="author-meta">Phantom City · Verified Purchase</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Customer service was brilliant when I had a question about setup. The Thunder Elite arrived the next day, beautifully packaged. It's been faultless for 6 months of daily use."</p>
+        <div class="review-author">
+          <div class="avatar">MK</div>
+          <div>
+            <div class="author-name">Mike K.</div>
+            <div class="author-meta">Thunder Elite · Verified Purchase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-section">
+    <div class="section-label">Got Questions?</div>
+    <h2 class="section-title" style="margin-bottom:48px;">FREQUENTLY<br>ASKED</h2>
+
+    <div class="faq-item open">
+      <button class="faq-q" onclick="toggleFaq(this)">Are Scootsy scooters road legal in the UK? <span>+</span></button>
+      <div class="faq-a">All Scootsy scooters are CE certified and meet UK & EU safety standards. However, UK law currently only permits e-scooter use on private land unless using an approved rental scheme. We recommend checking your local regulations and always wearing appropriate safety gear.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How long does delivery take? <span>+</span></button>
+      <div class="faq-a">We offer free next-day UK delivery on all in-stock models ordered before 2pm Monday–Friday. International delivery typically takes 5–10 business days depending on your location.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Can I finance my purchase? <span>+</span></button>
+      <div class="faq-a">Yes! We offer 0% APR finance over 12 months on all scooters over £500, and flexible payment plans up to 36 months via our lending partners. Apply during checkout with an instant decision.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">What's included in the 5-year warranty? <span>+</span></button>
+      <div class="faq-a">Our warranty covers all manufacturer defects including the battery, motor, controller, and frame. Normal wear items (tyres, brake pads) are covered for 12 months. We offer free collection and repair or replacement — whichever is fastest for you.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">How do I charge my Scootsy scooter? <span>+</span></button>
+      <div class="faq-a">Every scooter comes with a standard UK charger. Simply plug into any household socket. Charge times vary by model: the Phantom City charges in 4–5 hours, while the Storm Pro X takes 8–10 hours from flat. All models support fast-charging upgrades.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>READY TO RIDE?<br>FREE DELIVERY TODAY.</h2>
+  <p>Join over 12,000 happy Scootsy owners. Order before 2pm for next-day UK delivery.</p>
+  <a href="#models" class="btn-dark">Browse All Scooters</a>
+</div>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="logo">SCOOT<span>SY</span></a>
+      <p>Premium electric scooters for every type of rider. Built tough, designed smart, delivered fast.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="Facebook">f</a>
+        <a href="#" class="social-btn" aria-label="Instagram">ig</a>
+        <a href="#" class="social-btn" aria-label="Twitter">tw</a>
+        <a href="#" class="social-btn" aria-label="YouTube">yt</a>
+        <a href="#" class="social-btn" aria-label="TikTok">tt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Scooters</h4>
+      <ul>
+        <li><a href="#">Storm Pro X</a></li>
+        <li><a href="#">Thunder Elite</a></li>
+        <li><a href="#">Phantom City</a></li>
+        <li><a href="#">Raptor X Limited</a></li>
+        <li><a href="#">Eagle Sport</a></li>
+        <li><a href="#">View All Models</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Track My Order</a></li>
+        <li><a href="#">Warranty Claims</a></li>
+        <li><a href="#">Manuals & Downloads</a></li>
+        <li><a href="#">Parts & Accessories</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Scootsy</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Affiliate Program</a></li>
+        <li><a href="#">Press & Media</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Scootsy Ltd. All rights reserved. Registered in England & Wales.</p>
+    <div class="payment-icons">
+      <div class="payment-icon">VISA</div>
+      <div class="payment-icon">MC</div>
+      <div class="payment-icon">AMEX</div>
+      <div class="payment-icon">PAYPAL</div>
+      <div class="payment-icon">KLARNA</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── ORDER MODAL ── -->
+<div class="modal-overlay" id="orderOverlay" onclick="overlayClick(event)">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalHeadTitle">
+
+    <!-- Header -->
+    <div class="modal-head">
+      <div class="modal-head-left">
+        <div class="modal-head-icon">⚡</div>
+        <div>
+          <div class="modal-head-title" id="modalHeadTitle">Place Your Order</div>
+          <div class="modal-head-sub" id="modalHeadSub">UK delivery only · Cash on delivery</div>
+        </div>
+      </div>
+      <button class="modal-close-btn" onclick="closeOrder()" aria-label="Close">✕</button>
+    </div>
+
+    <!-- Product pill -->
+    <div class="order-summary-bar">
+      <div>
+        <div class="osb-label">You're ordering</div>
+        <div class="osb-name" id="osbName">Storm Pro X</div>
+      </div>
+      <div class="osb-price" id="osbPrice">£3,299</div>
+    </div>
+
+    <!-- FORM -->
+    <div class="modal-body" id="modalFormBody">
+
+      <!-- Contact -->
+      <div class="fsec-title">Contact info</div>
+      <div class="fg c2">
+        <div class="fgroup">
+          <label for="f-fname">First name</label>
+          <input id="f-fname" type="text" placeholder="James">
+        </div>
+        <div class="fgroup">
+          <label for="f-lname">Last name</label>
+          <input id="f-lname" type="text" placeholder="Thompson">
+        </div>
+      </div>
+      <div class="fg c2" style="margin-top:12px;">
+        <div class="fgroup">
+          <label for="f-email">Email</label>
+          <input id="f-email" type="email" placeholder="james@example.com">
+        </div>
+        <div class="fgroup">
+          <label for="f-phone">Phone</label>
+          <input id="f-phone" type="tel" placeholder="+44 7700 900 123">
+        </div>
+      </div>
+
+      <!-- Delivery -->
+      <div class="fsec-title" style="margin-top:24px;">Delivery address</div>
+      <div class="fg c1">
+        <div class="fgroup">
+          <label for="f-addr">Street address</label>
+          <textarea id="f-addr" placeholder="House / flat number, street name…"></textarea>
+        </div>
+      </div>
+      <div class="fg c2" style="margin-top:12px;">
+        <div class="fgroup">
+          <label for="f-city">City</label>
+          <select id="f-city">
+            <option value="">Select city…</option>
+            <optgroup label="England">
+              <option>London</option>
+              <option>Manchester</option>
+              <option>Birmingham</option>
+              <option>Leeds</option>
+              <option>Liverpool</option>
+              <option>Sheffield</option>
+              <option>Bristol</option>
+              <option>Newcastle upon Tyne</option>
+              <option>Nottingham</option>
+              <option>Leicester</option>
+              <option>Coventry</option>
+              <option>Bradford</option>
+              <option>Kingston upon Hull</option>
+              <option>Stoke-on-Trent</option>
+              <option>Southampton</option>
+              <option>Portsmouth</option>
+              <option>Oxford</option>
+              <option>Cambridge</option>
+              <option>Exeter</option>
+              <option>York</option>
+              <option>Brighton</option>
+              <option>Reading</option>
+              <option>Milton Keynes</option>
+              <option>Derby</option>
+              <option>Wolverhampton</option>
+              <option>Plymouth</option>
+              <option>Sunderland</option>
+              <option>Middlesbrough</option>
+              <option>Norwich</option>
+              <option>Luton</option>
+              <option>Peterborough</option>
+              <option>Gloucester</option>
+            </optgroup>
+            <optgroup label="Scotland">
+              <option>Glasgow</option>
+              <option>Edinburgh</option>
+              <option>Aberdeen</option>
+              <option>Dundee</option>
+              <option>Inverness</option>
+              <option>Stirling</option>
+            </optgroup>
+            <optgroup label="Wales">
+              <option>Cardiff</option>
+              <option>Swansea</option>
+              <option>Newport</option>
+              <option>Bangor</option>
+            </optgroup>
+            <optgroup label="Northern Ireland">
+              <option>Belfast</option>
+              <option>Derry</option>
+              <option>Lisburn</option>
+              <option>Newry</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label for="f-post">Postcode</label>
+          <input id="f-post" type="text" placeholder="EC1A 1BB" style="text-transform:uppercase;">
+        </div>
+      </div>
+
+      <!-- COD -->
+      <div class="cod-badge">
+        <div class="cod-icon-wrap">💷</div>
+        <div>
+          <div class="cod-title">Cash on delivery</div>
+          <div class="cod-sub">Pay when your scooter arrives — no card needed upfront.</div>
+        </div>
+      </div>
+
+      <!-- Trust pills -->
+      <div class="trust-pills">
+        <div class="trust-pill"><span>📦</span> Free UK delivery</div>
+        <div class="trust-pill"><span>↩</span> 30-day returns</div>
+        <div class="trust-pill"><span>🛡</span> 5-year warranty</div>
+      </div>
+
+      <!-- Total -->
+      <div class="total-bar">
+        <div class="total-bar-label">Total to pay on delivery<small>No payment needed now</small></div>
+        <div class="total-bar-val" id="totalVal">£3,299</div>
+      </div>
+
+      <button class="btn-place-order" onclick="submitOrder()">⚡ Confirm Order</button>
+
+    </div><!-- /modal-body -->
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-check">✓</div>
+      <div class="success-title">Order Confirmed!</div>
+      <p class="success-msg">Thank you! We'll call to confirm your delivery slot. Your Scootsy scooter is on its way.</p>
+
+      <button class="btn-place-order" style="max-width:280px;margin:0 auto;display:block;" onclick="closeOrder()">Back to Shop</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── PRODUCT IMAGE SLIDER MODAL ── -->
+<div class="img-modal-overlay" id="imgModalOverlay" onclick="imgOverlayClick(event)">
+  <div class="img-modal-box" role="dialog" aria-modal="true" aria-label="Product images">
+    <div class="img-modal-header">
+      <div>
+        <div class="img-modal-name" id="imgModalName">d8 Pro</div>
+        <div class="img-modal-tagline" id="imgModalTagline">Dual motor · 8400W peak</div>
+      </div>
+      <button class="img-modal-close" onclick="closeImgModal()" aria-label="Close">✕</button>
+    </div>
+    <div class="img-stage">
+      <div id="imgSlides"></div>
+      <button class="img-arrow prev" onclick="imgPrev()" aria-label="Previous image">&#8592;</button>
+      <button class="img-arrow next" onclick="imgNext()" aria-label="Next image">&#8594;</button>
+      <div class="img-counter" id="imgCounter">1 / 4</div>
+    </div>
+    <div class="img-thumbs" id="imgThumbs"></div>
+    <div class="img-modal-footer">
+      <div class="img-modal-price" id="imgModalPrice">£350 <small>Cash on delivery</small></div>
+      <button class="img-modal-order-btn" id="imgModalOrderBtn" onclick="imgOrderNow()">⚡ Order Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── HERO SLIDER ──
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  const counter = document.getElementById('curSlide');
+  let autoTimer;
+
+  function goToSlide(n) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    counter.textContent = String(current + 1).padStart(2, '0');
+  }
+
+  function nextSlide() { clearInterval(autoTimer); goToSlide(current + 1); startAuto(); }
+  function prevSlide() { clearInterval(autoTimer); goToSlide(current - 1); startAuto(); }
+  function startAuto() { autoTimer = setInterval(() => goToSlide(current + 1), 6000); }
+  startAuto();
+
+  // ── FAQ ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // ── HAMBURGER ──
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex; flex-direction:column; position:absolute; top:72px; left:0; right:0; background:rgba(10,10,10,0.98); padding:24px; gap:20px; border-bottom:1px solid rgba(255,255,255,0.08); z-index:999;';
+    }
+  }
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => {
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    el.style.transform = 'translateY(30px)';
+    observer.observe(el);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { if (document.getElementById('imgModalOverlay').classList.contains('open')) imgNext(); else nextSlide(); }
+    if (e.key === 'ArrowLeft')  { if (document.getElementById('imgModalOverlay').classList.contains('open')) imgPrev(); else prevSlide(); }
+    if (e.key === 'Escape') { closeOrder(); closeImgModal(); }
+  });
+
+  // ── IN-CARD SLIDER ──
+  function getCardSlider(btn) {
+    return btn.closest('.card-slider');
+  }
+  function cardGetIndex(slider) {
+    return parseInt(slider.dataset.cardIndex || '0');
+  }
+  function cardSetIndex(slider, idx) {
+    const slides = slider.querySelector('.card-slides');
+    const dots = slider.querySelectorAll('.card-dot');
+    const total = slider.querySelectorAll('.card-slide').length;
+    idx = (idx + total) % total;
+    slider.dataset.cardIndex = idx;
+    slides.style.transform = 'translateX(-' + (idx * 100) + '%)';
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+  function cardSlide(btn, dir) {
+    const slider = getCardSlider(btn);
+    cardSetIndex(slider, cardGetIndex(slider) + dir);
+  }
+  function cardGoTo(dot, idx) {
+    const slider = dot.closest('.card-slider');
+    cardSetIndex(slider, idx);
+  }
+
+  // ── ORDER MODAL ──
+  function openOrder(name, priceStr) {
+    document.getElementById('osbName').textContent = name;
+    document.getElementById('osbPrice').textContent = priceStr;
+    document.getElementById('modalHeadSub').textContent = 'UK delivery only · Cash on delivery';
+    document.getElementById('totalVal').textContent = priceStr;
+    document.getElementById('modalFormBody').classList.remove('hidden');
+    document.getElementById('successScreen').classList.remove('show');
+    document.querySelectorAll('.fgroup input, .fgroup select, .fgroup textarea').forEach(i => i.classList.remove('err'));
+    document.getElementById('orderOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeOrder() {
+    document.getElementById('orderOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    ['f-fname','f-lname','f-email','f-phone','f-addr','f-post'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('f-city').selectedIndex = 0;
+    document.querySelectorAll('.fgroup input, .fgroup select, .fgroup textarea').forEach(el => el.classList.remove('err'));
+    document.getElementById('modalFormBody').classList.remove('hidden');
+    document.getElementById('successScreen').classList.remove('show');
+  }
+
+  function overlayClick(e) {
+    if (e.target === document.getElementById('orderOverlay')) closeOrder();
+  }
+
+  function submitOrder() {
+    const required = ['f-fname','f-lname','f-email','f-phone','f-addr','f-city','f-post'];
+    let ok = true;
+    required.forEach(id => {
+      const el = document.getElementById(id);
+      const val = el.tagName === 'SELECT' ? el.value : el.value.trim();
+      if (!val) { el.classList.add('err'); ok = false; }
+      else el.classList.remove('err');
+    });
+    if (!ok) return;
+    document.getElementById('modalFormBody').classList.add('hidden');
+    document.getElementById('successScreen').classList.add('show');
+  }
+
+  // ── PRODUCT IMAGE SLIDER MODAL ──
+  const PRODUCTS = {
+    d8Pro: {
+      name: 'D8 Pro',
+      tagline: 'Dual motor · 8400W peak',
+      price: '£350',
+      orderName: 'd8 Pro',
+      images: [
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85',
+        'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=900&q=85',
+        'https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=900&q=85',
+        'https://images.unsplash.com/photo-1597762117709-859f744b84c3?w=900&q=85'
+      ]
+    },
+    thunderElite: {
+      name: 'Thunder Elite',
+      tagline: 'Single motor · 5400W peak',
+      price: '£2,099',
+      orderName: 'Thunder Elite',
+      images: [
+        'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=900&q=85',
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85',
+        'https://images.unsplash.com/photo-1597762117709-859f744b84c3?w=900&q=85',
+        'https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=900&q=85'
+      ]
+    },
+    phantomCity: {
+      name: 'Phantom City',
+      tagline: 'Urban commuter · 17kg',
+      price: '£1,299',
+      orderName: 'Phantom City',
+      images: [
+        'https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=900&q=85',
+        'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=900&q=85',
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85',
+        'https://images.unsplash.com/photo-1597762117709-859f744b84c3?w=900&q=85'
+      ]
+    },
+    raptorX: {
+      name: 'Raptor X Ltd',
+      tagline: 'Dual motor · 12000W peak',
+      price: '£5,999',
+      orderName: 'Raptor X Ltd',
+      images: [
+        'https://images.unsplash.com/photo-1597762117709-859f744b84c3?w=900&q=85',
+        'https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=900&q=85',
+        'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=900&q=85',
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85'
+      ]
+    },
+    eagleSport: {
+      name: 'Eagle Sport',
+      tagline: 'Mid-range · Sport geometry',
+      price: '£1,799',
+      orderName: 'Eagle Sport',
+      images: [
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85',
+        'https://images.unsplash.com/photo-1597762117709-859f744b84c3?w=900&q=85',
+        'https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=900&q=85',
+        'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=900&q=85'
+      ]
+    },
+    dolphinLite: {
+      name: 'Dolphin Lite',
+      tagline: 'Entry level · Fun for all',
+      price: '£799',
+      orderName: 'Dolphin Lite',
+      images: [
+        'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=900&q=85',
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85',
+        'https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=900&q=85',
+        'https://images.unsplash.com/photo-1597762117709-859f744b84c3?w=900&q=85'
+      ]
+    },
+    viperS2: {
+      name: 'Viper S2',
+      tagline: 'Off-road · All terrain',
+      price: '£2,399',
+      orderName: 'Viper S2',
+      images: [
+        'https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=900&q=85',
+        'https://images.unsplash.com/photo-1597762117709-859f744b84c3?w=900&q=85',
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85',
+        'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=900&q=85'
+      ]
+    },
+    miniGo: {
+      name: 'Mini Go',
+      tagline: 'Compact · Easy storage',
+      price: '£549',
+      orderName: 'Mini Go',
+      images: [
+        'https://images.unsplash.com/photo-1597762117709-859f744b84c3?w=900&q=85',
+        'https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=900&q=85',
+        'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=85',
+        'https://images.unsplash.com/photo-1601758003122-53c40e686a19?w=900&q=85'
+      ]
+    }
+  };
+
+  let imgCurrent = 0;
+  let imgProduct = null;
+
+  function openImgModal(productKey) {
+    imgProduct = PRODUCTS[productKey];
+    if (!imgProduct) return;
+    imgCurrent = 0;
+
+    document.getElementById('imgModalName').textContent = imgProduct.name;
+    document.getElementById('imgModalTagline').textContent = imgProduct.tagline;
+    document.getElementById('imgModalPrice').innerHTML = imgProduct.price + ' <small>Cash on delivery</small>';
+
+    // Build slides
+    const slidesEl = document.getElementById('imgSlides');
+    slidesEl.innerHTML = '';
+    imgProduct.images.forEach((src, i) => {
+      const div = document.createElement('div');
+      div.className = 'img-slide' + (i === 0 ? ' active' : '');
+      div.innerHTML = '<img src="' + src + '" alt="' + imgProduct.name + ' image ' + (i+1) + '" loading="lazy">';
+      slidesEl.appendChild(div);
+    });
+
+    // Build thumbnails
+    const thumbsEl = document.getElementById('imgThumbs');
+    thumbsEl.innerHTML = '';
+    imgProduct.images.forEach((src, i) => {
+      const img = document.createElement('img');
+      img.className = 'img-thumb' + (i === 0 ? ' active' : '');
+      img.src = src;
+      img.alt = 'Thumbnail ' + (i+1);
+      img.onclick = () => imgGoTo(i);
+      thumbsEl.appendChild(img);
+    });
+
+    updateImgCounter();
+    document.getElementById('imgModalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeImgModal() {
+    document.getElementById('imgModalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function imgOverlayClick(e) {
+    if (e.target === document.getElementById('imgModalOverlay')) closeImgModal();
+  }
+
+  function imgGoTo(n) {
+    const allSlides = document.querySelectorAll('#imgSlides .img-slide');
+    const allThumbs = document.querySelectorAll('#imgThumbs .img-thumb');
+    allSlides[imgCurrent].classList.remove('active');
+    allThumbs[imgCurrent].classList.remove('active');
+    imgCurrent = (n + allSlides.length) % allSlides.length;
+    allSlides[imgCurrent].classList.add('active');
+    allThumbs[imgCurrent].classList.add('active');
+    updateImgCounter();
+  }
+
+  function imgNext() { imgGoTo(imgCurrent + 1); }
+  function imgPrev() { imgGoTo(imgCurrent - 1); }
+
+  function updateImgCounter() {
+    const total = imgProduct ? imgProduct.images.length : 0;
+    document.getElementById('imgCounter').textContent = (imgCurrent + 1) + ' / ' + total;
+  }
+
+  function imgOrderNow() {
+    if (!imgProduct) return;
+    closeImgModal();
+    openOrder(imgProduct.orderName, imgProduct.price);
+  }
+</script>
+</body>
+</html>
